@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dee's Gourmet - Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f8 100%);
+            color: #1a202c;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #0066cc;
+            position: relative;
+        }
+
+        .category-title::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #0066cc, transparent);
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid #0066cc;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a202c;
+            flex: 1;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0066cc;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e6f2ff;
+            color: #0066cc;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag.vegan {
+            background: #e6f5eb;
+            color: #22863a;
+        }
+
+        .tag.spicy {
+            background: #fff5e6;
+            color: #d97706;
+        }
+
+        .tag.gluten-free {
+            background: #f3e8ff;
+            color: #6d28d9;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .item-price {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+
+        .scroll-animation {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🍽️ Dee's Gourmet</h1>
+        <p>A World of Flavors in Every Bite</p>
+    </div>
+
+    <div class="container">
+        <!-- APPETIZERS -->
+        <div class="category">
+            <h2 class="category-title">Appetizers</h2>
+            <div class="menu-items">
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Hummus Trio</div>
+                        <div class="item-price">$9.99</div>
+                    </div>
+                    <div class="item-description">Mediterranean blend of classic, roasted red pepper, and herb hummus served with pita and fresh vegetables.</div>
+                    <div class="item-tags">
+                        <span class="tag vegan">Vegan</span>
+                        <span class="tag">Mediterranean</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Crispy Spring Rolls</div>
+                        <div class="item-price">$8.50</div>
+                    </div>
+                    <div class="item-description">Vietnamese-style rolls filled with shrimp, pork, and fresh herbs. Served with sweet chili dipping sauce.</div>
+                    <div class="item-tags">
+                        <span class="tag">Vietnamese</span>
+                        <span class="tag spicy">Mildly Spicy</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Paneer Tikka</div>
+                        <div class="item-price">$10.50</div>
+                    </div>
+                    <div class="item-description">Indian cottage cheese marinated in yogurt and spices, grilled to perfection. Served with mint chutney.</div>
+                    <div class="item-tags">
+                        <span class="tag">Indian</span>
+                        <span class="tag spicy">Spicy</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Ceviche Nikkei</div>
+                        <div class="item-price">$12.99</div>
+                    </div>
+                    <div class="item-description">Peruvian-Japanese fusion: fresh fish cured in lime juice with soy and ginger. Served with crispy plantain chips.</div>
+                    <div class="item-tags">
+                        <span class="tag">Peruvian-Japanese Fusion</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Saganaki</div>
+                        <div class="item-price">$9.99</div>
+                    </div>
+                    <div class="item-description">Greek fried cheese with honey drizzle and oregano. A warm, creamy delicacy served tableside.</div>
+                    <div class="item-tags">
+                        <span class="tag">Greek</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOUPS & SALADS -->
+        <div class="category">
+            <h2 class="category-title">Soups & Salads</h2>
+            <div class="menu-items">
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Laksa</div>
+                        <div class="item-price">$11.50</div>
+                    </div>
+                    <div class="item-description">Malaysian coconut curry broth with rice noodles, shrimp, and fresh herbs. Aromatic and deeply satisfying.</div>
+                    <div class="item-tags">
+                        <span class="tag">Malaysian</span>
+                        <span class="tag spicy">Spicy</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Tom Yum Goong</div>
+                        <div class="item-price">$10.99</div>
+                    </div>
+                    <div class="item-description">Thai hot and sour soup with jumbo shrimp, lemongrass, and galangal. Bold and vibrant flavors.</div>
+                    <div class="item-tags">
+                        <span class="tag">Thai</span>
+                        <span class="tag spicy">Spicy</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Panzanella Salad</div>
+                        <div class="item-price">$9.50</div>
+                    </div>
+                    <div class="item-description">Italian bread salad with heirloom tomatoes, fresh basil, and aged balsamic. A summer classic.</div>
+                    <div class="item-tags">
+                        <span class="tag vegan">Vegan</span>
+                        <span class="tag">Italian</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Buddha Bowl</div>
+                        <div class="item-price">$12.99</div>
+                    </div>
+                    <div class="item-description">Quinoa, roasted vegetables, chickpeas, and tahini dressing. A nourishing powerhouse bowl.</div>
+                    <div class="item-tags">
+                        <span class="tag vegan">Vegan</span>
+                        <span class="tag gluten-free">Gluten-Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN COURSES -->
+        <div class="category">
+            <h2 class="category-title">Main Courses</h2>
+            <div class="menu-items">
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Pad Thai</div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+                    <div class="item-description">Thailand's iconic street food: rice noodles with shrimp, chicken, tofu, and roasted peanuts. Tangy and satisfying.</div>
+                    <div class="item-tags">
+                        <span class="tag">Thai</span>
+                        <span class="tag">Can be made vegan</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Chicken Tikka Masala</div>
+                        <div class="item-price">$14.50</div>
+                    </div>
+                    <div class="item-description">Tender chicken in a rich tomato and cream sauce with aromatic spices. Served with basmati rice and naan.</div>
+                    <div class="item-tags">
+                        <span class="tag">Indian</span>
+                        <span class="tag spicy">Mildly Spicy</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Bouillabaisse</div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+                    <div class="item-description">Provençal fish stew with saffron, fennel, and Pastis. A luxurious French Mediterranean classic.</div>
+                    <div class="item-tags">
+                        <span class="tag">French</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Mole Negro</div>
+                        <div class="item-price">$16.50</div>
+                    </div>
+                    <div class="item-description">Mexican chicken in a complex sauce of 20+ ingredients with chocolate undertones. Served with rice and beans.</div>
+                    <div class="item-tags">
+                        <span class="tag">Mexican</span>
+                        <span class="tag spicy">Mildly Spicy</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Beef Bulgogi</div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+                    <div class="item-description">Korean marinated beef grilled tableside and served with lettuce wraps, rice, and traditional condiments.</div>
+                    <div class="item-tags">
+                        <span class="tag">Korean</span>
+                        <span class="tag gluten-free">Can be made gluten-free</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Falafel Feast</div>
+                        <div class="item-price">$12.50</div>
+                    </div>
+                    <div class="item-description">Golden-fried chickpea fritters with tahini sauce, tabbouleh, and hummus. Served with flatbread.</div>
+                    <div class="item-tags">
+                        <span class="tag vegan">Vegan</span>
+                        <span class="tag">Middle Eastern</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Ragu Bolognese</div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+                    <div class="item-description">Italian slow-cooked meat sauce with pappardelle pasta. Prepared with Emilia-Romagna tradition.</div>
+                    <div class="item-tags">
+                        <span class="tag">Italian</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Lemongrass Salmon</div>
+                        <div class="item-price">$17.50</div>
+                    </div>
+                    <div class="item-description">Pan-seared salmon with Vietnamese lemongrass glaze, served with jasmine rice and stir-fried bok choy.</div>
+                    <div class="item-tags">
+                        <span class="tag">Vietnamese</span>
+                        <span class="tag gluten-free">Gluten-Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div class="category">
+            <h2 class="category-title">Desserts</h2>
+            <div class="menu-items">
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Tiramisu</div>
+                        <div class="item-price">$7.99</div>
+                    </div>
+                    <div class="item-description">Classic Italian no-bake dessert with mascarpone cream, espresso, and cocoa powder. Light and indulgent.</div>
+                    <div class="item-tags">
+                        <span class="tag">Italian</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Mango Sticky Rice</div>
+                        <div class="item-price">$8.50</div>
+                    </div>
+                    <div class="item-description">Thai sweet rice with fresh mango and coconut cream. A tropical, creamy delight.</div>
+                    <div class="item-tags">
+                        <span class="tag">Thai</span>
+                        <span class="tag vegan">Can be made vegan</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Churros with Chocolate</div>
+                        <div class="item-price">$6.99</div>
+                    </div>
+                    <div class="item-description">Spanish fried pastry sticks served with dark chocolate sauce for dipping. Perfect for sharing.</div>
+                    <div class="item-tags">
+                        <span class="tag">Spanish</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Gulab Jamun</div>
+                        <div class="item-price">$7.50</div>
+                    </div>
+                    <div class="item-description">Indian milk solid dumplings in cardamom-rose syrup. Sweet and aromatic perfection.</div>
+                    <div class="item-tags">
+                        <span class="tag">Indian</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Baklava</div>
+                        <div class="item-price">$8.99</div>
+                    </div>
+                    <div class="item-description">Mediterranean phyllo pastry with walnuts and honey drizzle. Crispy, sweet, and golden.</div>
+                    <div class="item-tags">
+                        <span class="tag">Mediterranean</span>
+                        <span class="tag vegan">Vegan</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Matcha Panna Cotta</div>
+                        <div class="item-price">$9.50</div>
+                    </div>
+                    <div class="item-description">Japanese green tea silky custard with berries and citrus foam. Elegant and subtly sweet.</div>
+                    <div class="item-tags">
+                        <span class="tag">Japanese</span>
+                        <span class="tag gluten-free">Gluten-Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEVERAGES -->
+        <div class="category">
+            <h2 class="category-title">Beverages</h2>
+            <div class="menu-items">
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Mango Lassi</div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+                    <div class="item-description">Indian yogurt-based drink blended with fresh mango. Refreshing and naturally sweet.</div>
+                    <div class="item-tags">
+                        <span class="tag">Indian</span>
+                        <span class="tag vegan">Can be made vegan</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Vietnamese Iced Coffee</div>
+                        <div class="item-price">$4.99</div>
+                    </div>
+                    <div class="item-description">Strong espresso with sweetened condensed milk over ice. Bold and creamy.</div>
+                    <div class="item-tags">
+                        <span class="tag">Vietnamese</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Fresh Lemonade</div>
+                        <div class="item-price">$3.99</div>
+                    </div>
+                    <div class="item-description">House-made with fresh lemons, sparkling water, and a touch of mint. Classic and crisp.</div>
+                    <div class="item-tags">
+                        <span class="tag vegan">Vegan</span>
+                    </div>
+                </div>
+
+                <div class="menu-item scroll-animation">
+                    <div class="item-header">
+                        <div class="item-name">Thai Iced Tea</div>
+                        <div class="item-price">$4.50</div>
+                    </div>
+                    <div class="item-description">Sweet and creamy orange tea served over ice. Iconic Thai beverage.</div>
+                    <div class="item-tags">
+                        <span class="tag">Thai</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Dee's Gourmet</strong> — Celebrating culinary traditions from around the world</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Scan this menu from our QR code</p>
+    </div>
+
+    <script>
+        // Stagger animation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
